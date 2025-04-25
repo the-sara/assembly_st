@@ -1,0 +1,21 @@
+---------------------------------------------
+OSHONSOFT Z80 ASSEMBLER LISTING
+Line   Addr Opcode      Label   Instruction
+---------------------------------------------
+0001   0000                     ORG 2000H          ; Store subroutine at 2000H
+0002   2000             
+0003   2000             HEX_TO_ASCII:
+0004   2000 F5                  PUSH AF            ; Store original value
+0005   2001 E6 0F               AND 0FH            ; Extract lower nibble
+0006   2003 C6 30               ADD A, 30H         ; Convert to ASCII
+0007   2005 DD 77 01            LD (IX+1), A       ; Store lower nibble ASCII
+0008   2008 F1                  POP AF             ; Restore original value
+0009   2009 E6 F0               AND F0H            ; Extract upper nibble
+0010   200B CB 3F               SRL A              ; Shift right to get upper nibble
+0011   200D CB 3F               SRL A
+0012   200F CB 3F               SRL A
+0013   2011 CB 3F               SRL A
+0014   2013 C6 30               ADD A, 30H         ; Convert to ASCII
+0015   2015 DD 77 00            LD (IX+0), A       ; Store upper nibble ASCII
+0016   2018 C9                  RET                ; Return to caller
+Number of errors = 0

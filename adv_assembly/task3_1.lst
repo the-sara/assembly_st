@@ -1,0 +1,43 @@
+---------------------------------------------
+OSHONSOFT Z80 ASSEMBLER LISTING
+Line   Addr Opcode      Label   Instruction
+---------------------------------------------
+0001   0000             DSPMSG: EQU 04B3H ; Location for LCD display routine
+0002   0000             CLRLCD: EQU 0480H ; Location for clear display routine
+0003   0000             ;
+0004   0000             
+0005   0000             	ORG 2000H ; Set program location
+0006   2000 31 B0 3F    	LD SP, 3FB0H ; Initialize stack pointer
+0007   2003             LOOP:
+0008   2003 21 2C 20    	LD HL, MSG1 ; Set location for message 1
+0009   2006 CD 80 04    	CALL CLRLCD ; Clear LCD screen
+0010   2009 CD B3 04    	CALL DSPMSG ; Display message 1
+0011   200C CD 1E 20    	CALL DELAY1s ; Wait for a certain delay
+0012   200F 21 3D 20    	LD HL, MSG2 ; Set location for message 2
+0013   2012             
+0014   2012 CD 80 04    	CALL CLRLCD ; Clear LCD screen
+0015   2015 CD B3 04    	CALL DSPMSG ; Display message 2
+0016   2018 CD 1E 20    	CALL DELAY1s ; Wait for a certain delay
+0017   201B 18 E6       	JR LOOP ; Loop to repeat the process
+0018   201D 76          	HALT ;
+0019   201E             	;
+0020   201E D5          DELAY1s:PUSH DE ; Registers DE and AF are
+0021   201F F5          	PUSH AF ; destroyed by this subroutine
+0022   2020 11 00 90    	LD DE, 9000H ; Set the number of loops in DE
+0023   2023 1B          LOOP1s: DEC DE ;
+0024   2024 7A          	LD A, D ;
+0025   2025 B3          	OR E ; Test if DE=0
+0026   2026 C2 23 20    	JP NZ, LOOP1s ; Repeat loop1s if DE!=0
+0027   2029 F1          	POP AF ; Restore AF registers
+0028   202A D1          	POP DE ; Restore DE registers
+0029   202B C9          	RET ; Return from subroutine
+0030   202C             	;
+0031   202C 57 65 6C 63 MSG1: DB 'Welcome to EE424', 00H ; Message 1
+0031   2030 6F 6D 65 20 
+0031   2034 74 6F 20 45 
+0031   2038 45 34 32 34 
+0031   203C 00          
+0032   203D 43 6F 75 6E MSG2: DB 'Count: ?? s', 00H ; Message 2
+0032   2041 74 3A 20 3F 
+0032   2045 3F 20 73 00 
+Number of errors = 0

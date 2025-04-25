@@ -1,0 +1,33 @@
+---------------------------------------------
+OSHONSOFT Z80 ASSEMBLER LISTING
+Line   Addr Opcode      Label   Instruction
+---------------------------------------------
+0001   0000                     ORG 2000H          ; Store subroutine at 2000H
+0002   2000 DD 21 00 25         LD IX ,2500H;
+0003   2004             HEX_TO_ASCII:
+0004   2004 F5                  PUSH AF            ; Store original value
+0005   2005 E6 0F               AND 0FH            ; Extract lower nibble
+0006   2007 C6 30               ADD A, 30H         ; Convert to ASCII
+0007   2009 FE 3A       	CP 3AH             ; Check if it's greater than '9'
+0008   200B DE 00               SBC A, 0           ; Subtract 0 if carry is set (no adjustment needed)
+0009   200D 27                  DAA
+0010   200E DD 77 01            LD (IX+1), A       ; Store lower nibble ASCII
+0011   2011 F1                  POP AF             ; Restore original value
+0012   2012 E6 F0               AND F0H            ; Extract upper nibble
+0013   2014 CB 3F               SRL A              ; Shift right to get upper nibble
+0014   2016 CB 3F               SRL A
+0015   2018 CB 3F               SRL A
+0016   201A CB 3F               SRL A
+0017   201C C6 30               ADD A, 30H         ; Convert to ASCII
+0018   201E FE 3A       	CP 3AH             ; Check if it's greater than '9'
+0019   2020 DE 00               SBC A, 0           ; Subtract 0 if carry is set (no adjustment needed)
+0020   2022 27                  DAA
+0021   2023 DD 77 00            LD (IX+0), A       ; Store upper nibble ASCII
+0022   2026 C9                  RET                ; Return to caller
+0023   2027             
+0024   2027                     ORG 3000H        ; Start of test program
+0025   3000 DD 21 00 25 	LD IX ,2500H;
+0026   3004 3E 5A               LD A, 5AH        ; Load test value (5A hex)
+0027   3006 CD 04 20            CALL HEX_TO_ASCII ; Call your subroutine
+0028   3009 76                  HALT             ; Stop execution
+Number of errors = 0
